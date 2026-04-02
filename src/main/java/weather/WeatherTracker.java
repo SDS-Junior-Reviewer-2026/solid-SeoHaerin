@@ -2,22 +2,16 @@ package weather;
 
 public class WeatherTracker {
     String currentConditions;
-    Phone phone;
-    Email email;
-
-    public WeatherTracker() {
-        phone = new Phone();
-        email = new Email();
-    }
+    private Notifier notifier;
 
     public void setCurrentConditions(String weatherDescription) {
         this.currentConditions = weatherDescription;
         if (weatherDescription == "rainy") {
-            String alert = phone.generateWeatherAlert(weatherDescription);
+            String alert = notifier.generateWeatherAlert(weatherDescription);
             System.out.print(alert);
         }
         if (weatherDescription == "sunny") {
-            String alert = email.generateWeatherAlert(weatherDescription);
+            String alert = notifier.generateWeatherAlert(weatherDescription);
             System.out.print(alert);
         }
     }

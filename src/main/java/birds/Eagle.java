@@ -1,7 +1,6 @@
 package birds;
-//test
 
-public class Eagle implements Bird {
+public class Eagle implements Bird, FlyableBird {
     String currentLocation;
     int numberOfFeathers;
 
@@ -9,10 +8,12 @@ public class Eagle implements Bird {
         this.numberOfFeathers = initialFeatherCount;
     }
 
+    @Override
     public void fly() {
         this.currentLocation = "in the air";
     }
 
+    @Override
     public void molt() {
         this.numberOfFeathers -= 1;
     }
