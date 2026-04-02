@@ -5,4 +5,7 @@ abstract class Apartment {
     int numberOfBedrooms;
 
     abstract void setSquareFootage(int sqft);
+    public void upgradeBedroomNumber() {
+        this.numberOfBedrooms += 1;
+    }
 }

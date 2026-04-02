@@ -7,12 +7,7 @@ public class Vehicle {
 
     public Vehicle(final int maxFuel) {
         this.maxFuel = maxFuel;
-        remainingFuel = maxFuel;
-    }
-
-    // this is not a car's responsibility.
-    public void reFuel(){
-        remainingFuel = maxFuel;
+        this.remainingFuel = maxFuel;
     }
 
     public int getMaxFuel() {
@@ -23,11 +18,14 @@ public class Vehicle {
         return remainingFuel;
     }
 
-    public void setRemainingFuel(final int remainingFuel) {
-        this.remainingFuel = remainingFuel;
-    }
-
     public void accelerate() {
         remainingFuel--;
+    }
+
+    public void receiveFuel(final int amount) {
+        remainingFuel += amount;
+        if (remainingFuel > maxFuel) {
+            remainingFuel = maxFuel;
+        }
     }
 }
